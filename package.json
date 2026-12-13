@@ -1,0 +1,59 @@
+{
+  "name": "future-os-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Future OS 2040 — personal portfolio & digital identity platform with a secure admin CMS",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:watch": "vitest",
+    "db:dev": "node scripts/dev-db.mjs",
+    "admin:init": "node --env-file-if-exists=.env.local --conditions=react-server --import ./scripts/register.mjs scripts/admin-init.ts",
+    "seed": "node --env-file-if-exists=.env.local --conditions=react-server --import ./scripts/register.mjs scripts/seed.ts",
+    "audit:deps": "npm audit --omit=dev --audit-level=high",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@hookform/resolvers": "7.0.15",
+    "@node-rs/argon2": "2.2.2",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "lucide-react": "1.91.0",
+    "mongoose": "9.13.4",
+    "motion": "15.0.2",
+    "next": "16.5.1",
+    "nodemailer": "10.6.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.93.0",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.1",
+    "mongodb-memory-server": "12.0.0",
+    "prettier": "3.10.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
